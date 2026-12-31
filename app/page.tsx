@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
+import FeaturedFilm from "../components/featured-film";
 import ServicePreview from "../components/service-preview";
 import PortfolioWork from "../components/portfolio-work";
 import { ContactSection, SiteFooter, SiteHeader } from "../components/portfolio-shell";
 import { getCustomContent, listPublicEntries } from "../lib/portfolio-data";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ format?: string | string[] }> }) {
-  const [work, content, query] = await Promise.all([listPublicEntries("projects"), getCustomContent(), searchParams]);
+export default async function Home() {
+  const [work, content] = await Promise.all([listPublicEntries("projects"), getCustomContent()]);
   const { studio, services } = content;
-  const categories = new Set(work.map(entry => entry.category));
-  const initialFormat = typeof query.format === "string" && categories.has(query.format) ? query.format : "";
   return <>
     <SiteHeader showJournal={studio.showJournal} />
     <main>
@@ -27,11 +25,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
             <p className="hero-description">{studio.heroDescription}</p>
             <div className="hero-actions">
               <a className="button solid" href="#services">Explore Services</a>
-              <a className="button hero-play" href="/author">Meet the Author & Team</a>
+              <a className="button hero-play" href="/author">Meet the Team</a>
             </div>
           </div>
         </div>
       </section>
+
+      <FeaturedFilm />
 
       <ServicePreview services={services} />
 
@@ -39,7 +39,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
         <div className="wrap">
           <p className="eyebrow">The Portfolio</p>
           <h2>Work <em>Samples</em></h2>
-          <PortfolioWork initialFormat={initialFormat} entries={work.map(({ id, kind, title, category, cover, summary, link }) => ({ id, kind, title, category, cover, summary, link }))} />
+          <PortfolioWork entries={work.map(({ id, kind, title, category, cover, summary, link }) => ({ id, kind, title, category, cover, summary, link }))} />
         </div>
       </section>
 

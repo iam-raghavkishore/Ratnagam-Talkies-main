@@ -4,7 +4,7 @@ import MobileNav from "./mobile-nav";
 const navLinks = [
   { href: "/services", label: "Services", id: "services" },
   { href: "/#work", label: "Work", id: "work" },
-  { href: "/author", label: "Author", id: "author" },
+  { href: "/author", label: "Team", id: "author" },
   { href: "/blog", label: "Blog", id: "blog" },
 ] as const;
 
@@ -55,7 +55,6 @@ export function SiteFooter({ showJournal = true, email = defaultContent.studio.e
         {navigation.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         {email && <a href={`mailto:${email}`}>Email</a>}
         {instagram && <a href={instagram} target="_blank" rel="noreferrer">Instagram</a>}
-        <a href="/admin">Studio Admin</a>
       </nav>
     </div>
   </footer>;

@@ -4,7 +4,6 @@ import { ContactSection, SiteFooter, SiteHeader } from "../../components/portfol
 import { getCustomContent, listPublicEntries } from "../../lib/portfolio-data";
 import { serviceFormats } from "../../lib/studio-content";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Services",
   description: "Explore Ratnagam Talkies’ film, animation, advertising, music video, short-form, post-production, and writing services.",
@@ -23,10 +22,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ServicesPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
-  const [content, entries, query] = await Promise.all([getCustomContent(), listPublicEntries("projects"), searchParams]);
+export default async function ServicesPage() {
+  const [content, entries] = await Promise.all([getCustomContent(), listPublicEntries("projects")]);
   const { studio, services } = content;
-  const selected = typeof query.service === "string" && services.some(service => service.title === query.service) ? query.service : "";
   const categories = new Set(entries.map(entry => entry.category));
   const projectLinks = Object.fromEntries(services.flatMap(group => group.items.flatMap(item => {
     const category = Object.hasOwn(serviceFormats, item) ? serviceFormats[item] : item;
@@ -44,7 +42,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
         </div>
       </section>
       <section className="wrap page-content" id="service-catalog" aria-label="Service catalogue">
-        {services.length ? <StudioServices services={services} projectLinks={projectLinks} selected={selected} /> :
+        {services.length ? <StudioServices services={services} projectLinks={projectLinks} /> :
           <p className="empty-public">Contact the studio for production enquiries.</p>}
       </section>
       <ContactSection email={studio.email} instagram={studio.instagram} />

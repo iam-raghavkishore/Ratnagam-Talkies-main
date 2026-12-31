@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { listPublicEntries } from "../lib/portfolio-data";
 import { getPublicSiteOrigin } from "../lib/site-origin";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = getPublicSiteOrigin();

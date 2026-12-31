@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LinkPreview } from "../../../components/link-preview";
 import { ContactSection, ProjectMedia, SiteFooter, SiteHeader } from "../../../components/portfolio-shell";
-import { findEntry, getCustomContent } from "../../../lib/portfolio-data";
+import { findEntry, getCustomContent, listAllPublicEntries } from "../../../lib/portfolio-data";
 import { formatPublishedDate, kinds } from "../../../lib/portfolio";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return listAllPublicEntries().map(entry => ({ id: entry.id }));
+}
 
 type Props = { params: Promise<{ id: string }> };
 

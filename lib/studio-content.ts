@@ -1,65 +1,44 @@
-import { z } from "zod";
-import { isBrandAsset, isLocalMediaAsset, isUploadedCover } from "./brand-assets";
+export type ProfileLink = {
+  text: string;
+  url: string;
+  title: string;
+  description: string;
+  image: string;
+};
 
-function isHttpsUrl(value: string) {
-  try { return new URL(value).protocol === "https:"; }
-  catch { return false; }
-}
+export type TeamMember = {
+  name: string;
+  role: string;
+  url: string;
+  bio: string;
+  credentials: string;
+  workLink: string;
+  photo: string;
+  links: ProfileLink[];
+};
 
-export const secureUrl = z.string().trim().max(1000).refine(value => !value || isHttpsUrl(value), "Use a complete HTTPS URL.");
+export type StudioContent = {
+  heroDescription: string;
+  about: string;
+  email: string;
+  instagram: string;
+  team: TeamMember[];
+  showJournal: boolean;
+};
 
-const required = (limit: number) => z.string().trim().min(1).max(limit);
-const requiredHttpsUrl = z.string().trim().min(1, "Enter a complete HTTPS URL.").max(1000).refine(isHttpsUrl, "Use a complete HTTPS URL.");
+export type ServiceItem = {
+  title: string;
+  description: string;
+  items: string[];
+  itemLinks: ProfileLink[];
+  workLink: string;
+  workTitle: string;
+  workDescription: string;
+  cover: string;
+};
 
-export const profileLinkSchema = z.object({
-  text: required(80),
-  url: requiredHttpsUrl,
-  title: z.string().trim().max(120).default(""),
-  description: z.string().trim().max(320).default(""),
-  image: z.string().trim().max(1000).refine(
-    path => !path || isBrandAsset(path) || isUploadedCover(path) || isLocalMediaAsset(path) || isHttpsUrl(path),
-    "Use an HTTPS image URL or available brand artwork.",
-  ).default(""),
-});
-
-const person = z.object({
-  name: required(80), role: required(80), url: secureUrl,
-  bio: z.string().trim().max(2500).default(""),
-  credentials: z.string().trim().max(800).default(""),
-  workLink: secureUrl.default(""),
-  photo: z.string().refine(path => !path || isBrandAsset(path) || isUploadedCover(path), "Choose a valid profile image.").default(""),
-  links: z.array(profileLinkSchema).max(12).default([]),
-});
-
-export const studioSchema = z.object({
-  heroDescription: required(250),
-  about: required(2000),
-  email: z.string().trim().email("Enter a valid studio email.").max(150),
-  instagram: secureUrl,
-  team: z.array(person).max(8),
-  showJournal: z.boolean(),
-});
-
-export const servicesSchema = z.array(z.object({
-  title: required(80),
-  description: required(320),
-  items: z.array(required(100)).max(15),
-  itemLinks: z.array(profileLinkSchema).max(15).default([]),
-  workLink: secureUrl.default(""),
-  workTitle: z.string().trim().max(120).default(""),
-  workDescription: z.string().trim().max(320).default(""),
-  cover: z.string().refine(
-    path => !path || isBrandAsset(path) || isUploadedCover(path) || isLocalMediaAsset(path) || isHttpsUrl(path),
-    "Choose a valid cover image.",
-  ).default(""),
-})).max(12);
-
-export type ProfileLink = z.infer<typeof profileLinkSchema>;
-export type StudioContent = z.infer<typeof studioSchema>;
-export type Services = z.infer<typeof servicesSchema>;
+export type Services = ServiceItem[];
 export type CustomContent = { studio: StudioContent; services: Services };
-
-export const sectionSchemas = { studio: studioSchema, services: servicesSchema };
 
 export const defaultContent: CustomContent = {
   studio: {
@@ -247,8 +226,8 @@ export const defaultContent: CustomContent = {
       description: "Story development and production for short films, documentaries, and animated projects.",
       items: ["Live-action film", "AI film", "Hybrid film", "Documentary & docudrama", "2D & 3D animation"],
       itemLinks: [],
-      cover: "https://i.ytimg.com/vi/7He7YGRfomQ/maxresdefault.jpg",
-      workLink: "https://youtu.be/7He7YGRfomQ?si=fcYlh2eIpgrhC6K4",
+      cover: "/media/work/in-pursuit-of-happy-being.webp",
+      workLink: "https://www.youtube.com/watch?v=7He7YGRfomQ",
       workTitle: "In Pursuit of Happy Being — Documentary Film",
       workDescription: "English documentary celebrating a decade of Trinity Global School, Patna, directed by Agam Anand.",
     },

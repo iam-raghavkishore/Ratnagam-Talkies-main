@@ -1,15 +1,41 @@
+"use client";
+
+import { useSyncExternalStore, type MouseEvent } from "react";
 import { LinkPreview } from "./link-preview";
 import { serviceCatalogueUrl, serviceImage } from "../lib/service-catalogue";
 import type { Services } from "../lib/studio-content";
 
-export default function StudioServices({ services, projectLinks, selected }: { services: Services; projectLinks: Record<string, string>; selected: string }) {
+function subscribeSearch(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getSearchSnapshot() {
+  return window.location.search;
+}
+
+function getServerSearchSnapshot() {
+  return "";
+}
+
+export default function StudioServices({ services, projectLinks }: { services: Services; projectLinks: Record<string, string> }) {
+  const search = useSyncExternalStore(subscribeSearch, getSearchSnapshot, getServerSearchSnapshot);
   const categories = [...new Set(services.map(service => service.title))];
+  const requested = search ? new URLSearchParams(search).get("service") || "" : "";
+  const selected = categories.includes(requested) ? requested : "";
   const visible = selected ? services.filter(service => service.title === selected) : services;
+
+  function chooseService(event: MouseEvent<HTMLAnchorElement>, title?: string) {
+    event.preventDefault();
+    if (typeof window === "undefined") return;
+    window.history.pushState(null, "", serviceCatalogueUrl(title));
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }
 
   return <>
     <nav className="work-filters service-filters" aria-label="Service category">
-      <a href={serviceCatalogueUrl()} aria-current={selected ? undefined : "page"}>All Services</a>
-      {categories.map(title => <a key={title} href={serviceCatalogueUrl(title)} aria-current={selected === title ? "page" : undefined}>{title}</a>)}
+      <a href={serviceCatalogueUrl()} aria-current={selected ? undefined : "page"} onClick={event => chooseService(event)}>All Services</a>
+      {categories.map(title => <a key={title} href={serviceCatalogueUrl(title)} aria-current={selected === title ? "page" : undefined} onClick={event => chooseService(event, title)}>{title}</a>)}
     </nav>
     <div className="service-cards">
       {visible.map((group, index) => {

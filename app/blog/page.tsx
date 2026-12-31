@@ -3,7 +3,6 @@ import { ContactSection, ProjectMedia, SiteFooter, SiteHeader } from "../../comp
 import { getCustomContent, listPublicEntries } from "../../lib/portfolio-data";
 import { formatPublishedDate, type Entry } from "../../lib/portfolio";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Blog",
   description: "Read articles from the Ratnagam Talkies studio on filmmaking, writing, and creative production.",
