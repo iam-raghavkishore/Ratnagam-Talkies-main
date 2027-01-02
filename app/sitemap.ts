@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { listPublicEntries } from "../lib/portfolio-data";
+import { listAllPublicEntries } from "../lib/portfolio-data";
 import { getPublicSiteOrigin } from "../lib/site-origin";
 
 export const dynamic = "force-static";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getPublicSiteOrigin();
-  const projects = await listPublicEntries("projects");
+  const published = listAllPublicEntries();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${origin}/`, changeFrequency: "weekly", priority: 1 },
@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}/blog`, changeFrequency: "weekly", priority: 0.8 },
   ];
 
-  const entryRoutes: MetadataRoute.Sitemap = projects.map(entry => {
+  const entryRoutes: MetadataRoute.Sitemap = published.map(entry => {
     const parsed = entry.publishedAt ? new Date(entry.publishedAt) : null;
     return {
       url: `${origin}/entry/${entry.id}`,

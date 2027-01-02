@@ -186,14 +186,14 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .author-page > h1 { margin-top: .65rem; font: 400 clamp(3.6rem, 8.5vw, 7.5rem)/.95 var(--display); letter-spacing: -.06em; }
 .author-page > h1 em { color: var(--accent); }
 .author-intro { color: var(--muted); max-width: 49rem; margin-top: 1.4rem; white-space: pre-line; }
-.author-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: center; gap: 2rem; margin-top: 2rem; padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--line); background: linear-gradient(122deg, #20131a, #120e14 74%); }
+.author-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: start; gap: 2rem; margin-top: 2rem; padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--line); background: linear-gradient(122deg, #20131a, #120e14 74%); }
 .author-copy, .author-media { min-width: 0; }
 .author-profile h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); overflow-wrap: anywhere; }
 .author-copy > p:not(.eyebrow), .author-credentials p { color: var(--muted); margin-top: .75rem; white-space: pre-line; }
 .author-credentials { margin-top: 1.15rem; padding: .8rem 0; border-block: 1px solid var(--line); }
 .author-credentials p { margin-top: .2rem; }
 .author-media { display: grid; gap: 1rem; justify-items: center; align-items: center; }
-.author-portrait { width: auto; max-width: min(100%, 28rem); max-height: 36rem; height: auto; display: block; margin-inline: auto; object-fit: contain; object-position: center; border: 1px solid #693542; }
+.author-portrait { width: min(100%, 22rem); aspect-ratio: 3 / 4; height: auto; display: block; margin-inline: auto; object-fit: contain; object-position: center; background: #0f0b12; border: 1px solid #693542; }
 .author-card { width: 100%; height: auto; max-height: 28rem; object-fit: contain; object-position: center; background: #0f0b12; border: 1px solid #693542; }
 .author-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.25rem; }
 @media (max-width: 760px) { .author-profile { grid-template-columns: 1fr; } }

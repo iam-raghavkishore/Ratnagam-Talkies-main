@@ -43,7 +43,6 @@ export default async function AuthorPage() {
         {studio.team.map((person, index) => {
           const id = memberSlug(person.name, index);
           const image = person.photo || "";
-          const isCard = image.endsWith("-card.webp");
           const links = person.links ?? [];
           const seenExtraUrls = new Set<string>();
           const extraLinks = unmatchedLinks([person.name, person.bio, person.credentials], links).filter(link => {
@@ -51,7 +50,7 @@ export default async function AuthorPage() {
             seenExtraUrls.add(link.url);
             return true;
           });
-          return <section className="author-profile" id={id} key={index} aria-labelledby={`${id}-heading`} style={{ alignItems: "start" }}>
+          return <section className="author-profile" id={id} key={index} aria-labelledby={`${id}-heading`}>
             <div className="author-copy">
               <p className="eyebrow">{person.role}</p>
               <h2 id={`${id}-heading`}><LinkedText text={person.name} links={links} /></h2>
@@ -67,18 +66,17 @@ export default async function AuthorPage() {
             </div>
             {image && <div className="author-media">
               <img
-                className={isCard ? "author-card" : "author-portrait"}
+                className="author-portrait"
                 src={image}
                 alt={`${person.name}’s Ratnagam Talkies profile`}
-                width={isCard ? 1000 : 600}
-                height={isCard ? 575 : 800}
-                style={isCard ? undefined : { width: "min(100%, 22rem)", aspectRatio: "3 / 4", objectFit: "contain", background: "#0f0b12" }}
+                width={600}
+                height={800}
                 loading="lazy"
               />
             </div>}
           </section>;
         })}
-        <section className="author-profile" id="digital-partner" aria-labelledby="digital-partner-heading" style={{ alignItems: "start" }}>
+        <section className="author-profile" id="digital-partner" aria-labelledby="digital-partner-heading">
           <div className="author-copy">
             <p className="eyebrow">Digital Partner</p>
             <h2 id="digital-partner-heading">Digi Ritual</h2>
