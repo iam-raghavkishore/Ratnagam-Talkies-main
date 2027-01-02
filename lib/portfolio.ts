@@ -1,5 +1,4 @@
-export const projectKinds = ["studio", "personal", "group"] as const;
-export const entryKinds = [...projectKinds, "blog"] as const;
+export const entryKinds = ["studio", "personal", "group", "blog"] as const;
 
 export type EntryKind = (typeof entryKinds)[number];
 
@@ -25,14 +24,6 @@ export const kinds: Record<EntryKind, string> = {
   group: "Group project",
   blog: "Blog post",
 };
-
-export const formats = [
-  "Live-action film", "AI film", "Hybrid film", "Documentary & docudrama",
-  "2D & 3D animation", "Live-action advertising", "AI advertising",
-  "Live-action music video", "AI music video", "Microdrama", "Web series",
-  "Reels & short-form", "Post-production", "Writing & workshops",
-  "Books", "Production portfolio", "Branded content",
-] as const;
 
 export function formatPublishedDate(value: string, dateStyle: "medium" | "long" = "medium") {
   if (!value) return "";

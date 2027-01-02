@@ -34,8 +34,6 @@ h2 em { font-weight: 400; color: var(--accent); }
 .button.solid:hover { background: var(--crimson-hover); }
 .button.outline { border-color: #824454; color: var(--ink); background: transparent; }
 .button.outline:hover { background: #351721; border-color: var(--accent); }
-.button.danger { background: transparent; color: var(--accent); border-color: #693141; }
-.button.danger:hover { background: #341820; }
 .text-link { display: inline-block; color: #f4c3cb; font-size: .9375rem; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: #91515c; text-underline-offset: .28em; }
 .text-link:hover { text-decoration-color: currentColor; color: var(--ink); }
 
